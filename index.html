@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Portal BADMANSA</title>
+<meta name="claude:search" content="Portal ekstrakurikuler badminton BADMANSA. Pengurus mengelola anggota, absensi, uang kas, dan jadwal latihan. Tampilan hijau yang ramah ponsel.">
+<style>
+:root{--bg:#f4f7f6;--card:#fff;--tx:#14241d;--mut:#64748b;--line:#dde5e2;--pri:#047857;--red:#dc2626;box-sizing:border-box;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0c1512;--card:#15221d;--tx:#e7f1ed;--mut:#94a8a0;--line:#2a3b34;--pri:#10996f;--red:#f87171;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0c1512;--card:#15221d;--tx:#e7f1ed;--mut:#94a8a0;--line:#2a3b34;--pri:#10996f;--red:#f87171;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:14px system-ui,sans-serif}
+header{position:sticky;top:env(safe-area-inset-top,0px);background:var(--card);border-bottom:1px solid var(--line);z-index:2;padding:10px 14px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.grow{flex:1}img{width:38px;height:38px}
+nav{display:flex;gap:6px;overflow-x:auto;margin-top:8px}
+main{max-width:900px;margin:auto;padding:14px}
+button,input,select{font:inherit;color:var(--tx);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+button{cursor:pointer;white-space:nowrap;font-weight:600}.p,nav .on{background:var(--pri);border-color:var(--pri);color:#fff}.d{color:var(--red)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}.big{font-size:22px;font-weight:800}
+.mut{color:var(--mut);font-size:12px}.hero{background:#065f46;color:#fff;border-radius:18px;padding:22px;margin-bottom:12px}
+#modal{position:fixed;inset:0;background:#000a;display:none;place-items:center;z-index:5;padding:16px}
+#modal form{width:100%;max-width:320px;display:grid;gap:10px;text-align:center}
+#toast{position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));background:#111;color:#fff;border-radius:10px;padding:12px;display:none;z-index:9}
+@keyframes naik{from{opacity:0;transform:translateY(18px)}}@keyframes gerak{50%{background-position:100% 50%}}@keyframes kok{50%{transform:translate(-10px,-12px) rotate(25deg)}}@keyframes pop{from{opacity:0;transform:scale(.9)}}
+.hero{position:relative;overflow:hidden;background:linear-gradient(120deg,#064e3b,#059669,#0c4a6e,#064e3b);background-size:300% 300%;animation:gerak 9s ease infinite}
+.hero::after{content:'🏸';position:absolute;right:16px;bottom:8px;font-size:52px;animation:kok 2.4s ease-in-out infinite}
+.in>*,.in .grid>.card,.in #list>.card{animation:naik .45s ease backwards}
+.in .grid>:nth-child(2),.in #list>:nth-child(2){animation-delay:.07s}.in .grid>:nth-child(3),.in #list>:nth-child(3){animation-delay:.14s}.in .grid>:nth-child(4),.in #list>:nth-child(4){animation-delay:.21s}
+#modal form{animation:pop .3s ease}#toast{animation:naik .3s ease}
+button{transition:transform .12s}button:active{transform:scale(.92)}header img{transition:transform .5s}header img:hover{transform:rotate(360deg)}
+@media(prefers-reduced-motion:reduce){*,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<header><div class="row"><img src="data:image/webp;base64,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" alt="Logo MAN 1"><img src="data:image/webp;base64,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" alt="Logo BADMANSA"><b class="grow">BADMANSA</b><button id="auth" data-act="auth">Login</button></div><nav id="nav"></nav></header>
+<main><div id="view"></div></main>
+<div id="modal"></div><div id="toast" role="status"></div>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+firebase.initializeApp({apiKey:"AIzaSyBSAy_3b1kFKKfQo6_m18xdbpyY_Zhfspo",authDomain:"badmansa-id-8b124.firebaseapp.com",projectId:"badmansa-id-8b124",storageBucket:"badmansa-id-8b124.firebasestorage.app",messagingSenderId:"512212525337",appId:"1:512212525337:web:8cc26ce497dae484186588"});
+const auth=firebase.auth(), db=firebase.firestore(), FV=firebase.firestore.FieldValue;
+const $=id=>document.getElementById(id), esc=v=>String(v).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const rp=n=>'Rp'+n.toLocaleString('id-ID'), today=()=>new Date().toLocaleDateString('en-CA');
+const ST=['Hadir','Izin','Sakit','Alpa'], F=['h','i','s','a'];
+let S, user=null, page='home', q='', tgl=today(), draft={}, yakin='', stop=[];
+const kosong=()=>({anggota:[],kas:[],absen:{},log:[],akun:null,siap:false});S=kosong();
+const me=()=>(S.akun&&user&&S.akun[user])||null, is=(...r)=>!!me()&&r.includes(me().role);
+function toast(m){$('toast').textContent=m;$('toast').style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>$('toast').style.display='none',3000)}
+const gagal=e=>toast(e.code==='permission-denied'?'Akses ditolak. Cek jabatan atau Rules.':'Gagal: '+e.message);
+const catat=a=>db.collection('log').add({t:Date.now(),u:me()?me().nama:user,a}).catch(gagal);
+const btn=(act,label,cls='',val='')=>`<button class="${cls}" data-act="${act}" data-v="${esc(val)}">${label}</button>`;
+const hapus=(act,id)=>btn(act,yakin===act+id?'Yakin?':'Hapus','d',id);
+const cocok=()=>S.anggota.filter(a=>(a.nama+' '+a.kelas).toLowerCase().includes(q.toLowerCase()));
+const sum=f=>S.kas.filter(f).reduce((s,t)=>s+Math.abs(t.j),0);
+const kartu=(l,v)=>`<div class="card"><div class="mut">${esc(l)}</div><div class="big">${esc(v)}</div></div>`;
+function daftar(){
+ if(page==='anggota')return cocok().map(a=>`<div class="card"><b>${esc(a.nama)}</b> <span class="mut">${esc(a.kelas)}</span><div class="row">${ST.map((s,i)=>`<span class="row">${s}: <b>${Number(a[F[i]])||0}</b>${is('operator','sek')?btn('min','−','',a.id+':'+i)+btn('plus','+','',a.id+':'+i):''}</span>`).join('')}${is('operator')?hapus('delA',a.id):''}</div></div>`).join('');
+ return cocok().map(a=>{const lama=(S.absen[tgl]||{})[a.id],lock=lama&&!is('operator','sek'),k=tgl+'|'+a.id,v=draft[k]??lama??'';
+ return `<div class="card row"><span class="grow"><b>${esc(a.nama)}</b><br><span class="mut">${esc(a.kelas)}${lock?' · terkunci':''}</span></span><select data-k="${esc(k)}" ${lock?'disabled':''}>${['',...ST].map(s=>`<option value="${s}" ${s===v?'selected':''}>${s||'Belum diisi'}</option>`).join('')}</select></div>`}).join('');
+}
+function render(){
+ if(!user){$('view').innerHTML='';$('nav').innerHTML='';$('auth').textContent='Login';return}
+ const masuk=sum(t=>t.j>0),keluar=sum(t=>t.j<0);
+ const menu={home:'Home',anggota:'Anggota',absensi:'Absensi',kas:'Kas',jadwal:'Jadwal',dph:'DPH'};if(is('operator'))menu.log='Log';
+ $('nav').innerHTML=Object.entries(menu).map(([k,v])=>btn('go',v,k===page?'on':'',k)).join('');
+ $('auth').textContent='Logout ('+(me()?me().nama:user)+')';
+ const cari=`<p><input id="q" placeholder="Cari nama atau kelas" value="${esc(q)}" style="width:100%"></p>`;
+ let h='';
+ if(page==='home')h=`<div class="hero"><h1>Bangun Prestasi, Junjung Sportivitas!</h1>Portal Badminton MAN 1 Kota Serang</div>${S.siap&&!S.akun?'<div class="card"><b>Database masih kosong.</b><p>Login sebagai operator, lalu pilih file data-awal.json.</p><input type="file" id="impor" accept=".json"></div>':''}<div class="grid">${kartu('Total anggota',S.anggota.length)+kartu('Transaksi',S.kas.length)+kartu('Pemasukan',rp(masuk))+kartu('Saldo kas',rp(masuk-keluar))}</div>`;
+ if(page==='anggota')h=`<h2>Rekap 1 semester</h2><form id="fA" class="row card"><input name="nama" placeholder="Nama anggota baru" required><input name="kelas" placeholder="Kelas" required><button class="p">Tambah</button></form>${cari}<div id="list">${daftar()}</div>`;
+ if(page==='absensi')h=`<h2>Absensi</h2><input type="date" id="tgl" value="${tgl}">${cari}<div id="list">${daftar()}</div><div class="row">${btn('semua','Tandai semua hadir')+btn('simpan','Simpan absensi','p')}</div>`;
+ if(page==='kas')h=`<h2>Uang kas</h2><div class="grid">${kartu('Masuk',rp(masuk))+kartu('Keluar',rp(keluar))+kartu('Saldo',rp(masuk-keluar))}</div><form id="fK" class="row card"><select name="jenis"><option value="1">Pemasukan</option><option value="-1">Pengeluaran</option></select><input name="jml" type="number" min="1" placeholder="Jumlah (Rp)" required><input name="ket" placeholder="Keterangan" required><input name="tgl" type="date" value="${today()}" required><button class="p">Simpan</button></form>${[...S.kas].sort((a,b)=>b.tgl.localeCompare(a.tgl)).map(t=>`<div class="card row"><span class="grow">${esc(t.k)}<br><span class="mut">${esc(t.tgl)}</span></span><b class="${t.j<0?'d':''}">${t.j<0?'−':'+'}${rp(Math.abs(t.j))}</b>${is('operator','ben')?hapus('delK',t.id):''}</div>`).join('')}`;
+ if(page==='jadwal')h=`<h2>Jadwal latihan</h2><div class="card"><b>Setiap Sabtu, 11.00–14.00 WIB</b><p>GOR Alun-Alun Maulana Yusuf (Stadion Kota Serang)<br><span class="mut">Jl. Veteran No.4, Kotabaru, Kec. Serang, Kota Serang, Banten 42112</span></p><a target="_blank" rel="noopener" href="https://www.google.com/maps/place//data=!4m2!3m1!1s0x2e418ad5c0ccbc33:0xbbe09f882f61370d">Buka di Google Maps</a></div>`;
+ if(page==='dph')h=`<h2>Struktur DPH</h2><div class="grid">${Object.values(S.akun||{}).sort((a,b)=>a.no-b.no).map(a=>kartu(a.jabatan,a.nama)).join('')}</div>`;
+ if(page==='log')h=`<h2>Log aktivitas</h2>${S.log.map(l=>`<div class="card"><span class="mut">${esc(new Date(l.t).toLocaleString('id-ID'))} · ${esc(l.u)}</span><br>${esc(l.a)}</div>`).join('')||'Belum ada aktivitas.'}`;
+ $('view').innerHTML=h;
+}
+// jangan bangun ulang halaman saat orang lagi mengetik
+function segar(){const e=document.activeElement;if(e&&e.closest&&e.closest('#view form'))return;if($('list'))$('list').innerHTML=daftar();else render()}
+function masukAnim(){const el=$('view');el.classList.remove('in');void el.offsetWidth;el.classList.add('in');clearTimeout(masukAnim.t);masukAnim.t=setTimeout(()=>el.classList.remove('in'),900)}
+function login(){$('modal').style.display='grid';$('modal').innerHTML='<form id="fL" class="card"><b>Login Pengurus</b><input name="u" placeholder="Username" autocapitalize="none" required><input name="p" type="password" placeholder="Password" required><button class="p">Masuk</button></form>'}
+function dengar(){
+ const isi=s=>s.docs.map(d=>({...d.data(),id:d.id}));
+ const pasang=(ref,fn)=>stop.push(ref.onSnapshot(s=>{fn(s);segar()},gagal));
+ pasang(db.collection('anggota'),s=>S.anggota=isi(s).sort((a,b)=>a.no-b.no));
+ pasang(db.collection('kas'),s=>S.kas=isi(s));
+ pasang(db.collection('absen'),s=>S.absen=Object.fromEntries(s.docs.map(d=>[d.id,d.data().s||{}])));
+ let logOn=false;
+ stop.push(db.doc('meta/akun').onSnapshot(s=>{S.akun=s.exists?s.data():null;S.siap=!s.metadata.fromCache;render();
+  if(is('operator')&&!logOn){logOn=true;pasang(db.collection('log').orderBy('t','desc').limit(100),x=>S.log=isi(x))}},gagal));
+}
+auth.onAuthStateChanged(u=>{stop.forEach(f=>f());stop=[];S=kosong();draft={};page='home';user=u?u.email.split('@')[0]:null;render();
+ if(u){$('modal').style.display='none';dengar();masukAnim()}else login()});
+async function simpanAbsen(){
+ const t=tgl,isian=Object.entries(draft).filter(([k])=>k.startsWith(t+'|'));
+ const ref=db.doc('absen/'+t);
+ const c=await db.runTransaction(async tx=>{
+  const snap=await tx.get(ref),ada=snap.exists?snap.data().s:{},ubah={},hit={};let c=0;
+  for(const [k,baru] of isian){const id=k.split('|')[1],lama=ada[id]||'';
+   if(baru===lama||(lama&&!is('operator','sek'))||!S.anggota.some(a=>a.id===id))continue;
+   ubah[id]=baru||FV.delete();const h=hit[id]={};
+   if(lama)h[F[ST.indexOf(lama)]]=FV.increment(-1);
+   if(baru)h[F[ST.indexOf(baru)]]=FV.increment(1);c++}
+  if(!c)return 0;
+  tx.set(ref,{s:ubah},{merge:true});
+  Object.entries(hit).forEach(([id,h])=>tx.update(db.doc('anggota/'+id),h));
+  return c});
+ isian.forEach(([k])=>delete draft[k]);if(c)catat(`Absensi ${t}: ${c} perubahan`);segar();toast(c?c+' absensi disimpan.':'Tidak ada perubahan.');
+}
+async function impor(file){
+ const d=JSON.parse(await file.text()),b=db.batch();
+ b.set(db.doc('meta/akun'),d.akun);
+ d.anggota.forEach(({id,...x})=>b.set(db.doc('anggota/'+id),x));
+ d.kas.forEach(({id,...x})=>b.set(db.doc('kas/'+id),x));
+ await b.commit();toast('Data awal berhasil dimasukkan.');
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-act]');if(!b)return;const {act,v}=b.dataset;
+ if(act==='auth')return user?auth.signOut():login();
+ if(act==='go'){page=v;q='';yakin='';render();return masukAnim()}
+ if(act==='semua'){document.querySelectorAll('#list select:not(:disabled)').forEach(s=>{s.value=draft[s.dataset.k]='Hadir'});return}
+ if(act==='simpan')return simpanAbsen().catch(gagal);
+ if(act==='plus'||act==='min'){const [id,i]=v.split(':'),a=S.anggota.find(x=>x.id===id),d=act==='plus'?1:-1;if(!a||(Number(a[F[i]])||0)+d<0)return;
+  db.doc('anggota/'+id).update({[F[i]]:FV.increment(d)}).then(()=>catat(`Rekap ${a.nama}: ${ST[i]} ${d>0?'+1':'-1'}`)).catch(gagal);return}
+ if(act==='delA'||act==='delK'){if(yakin!==act+v){yakin=act+v;b.textContent='Yakin?';return}
+  const col=act==='delA'?'anggota':'kas',x=S[col].find(o=>o.id===v);yakin='';
+  if(x)db.doc(col+'/'+v).delete().then(()=>catat('Hapus '+(x.nama||x.k))).catch(gagal)}
+});
+document.addEventListener('submit',e=>{
+ e.preventDefault();const form=e.target,f=Object.fromEntries(new FormData(form)),id=form.id;
+ if(id==='fL'){const u=f.u.trim().toLowerCase();auth.signInWithEmailAndPassword(u.includes('@')?u:u+'@badmansa.app',f.p).catch(()=>toast('Username atau password salah.'));return}
+ let job;
+ if(id==='fA')job=db.collection('anggota').add({no:Date.now(),nama:f.nama.trim(),kelas:f.kelas.trim(),h:0,i:0,s:0,a:0}).then(()=>catat('Tambah anggota '+f.nama));
+ if(id==='fK'){const j=Math.round(+f.jml)*+f.jenis;if(!j||!f.ket.trim())return toast('Lengkapi data transaksi.');job=db.collection('kas').add({tgl:f.tgl,j,k:f.ket.trim()}).then(()=>catat('Kas '+f.ket+' '+rp(j)))}
+ form.reset();job.then(()=>toast('Tersimpan.')).catch(gagal);
+});
+document.addEventListener('input',e=>{if(e.target.id==='q'){q=e.target.value;$('list').innerHTML=daftar()}});
+document.addEventListener('change',e=>{const t=e.target;if(t.dataset.k)draft[t.dataset.k]=t.value;if(t.id==='tgl'){tgl=t.value;$('list').innerHTML=daftar()}if(t.id==='impor'&&t.files[0])impor(t.files[0]).catch(gagal)});
+</script></body></html>
